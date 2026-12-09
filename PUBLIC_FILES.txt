@@ -8,6 +8,8 @@ THIRD_PARTY_NOTICES.md
 docs/editorial-workflow.md
 docs/accumulated-work.md
 docs/historical-methods.md
+docs/editorial-assets.md
+docs/reconciliation.md
 docs/media-and-reports.md
 docs/source-coverage.md
 docs/verification-status.md
@@ -43,6 +45,7 @@ skills/chat-wordcloud/scripts/render.py
 skills/wechat-local-reader/SKILL.md
 skills/wechat-local-reader/references/usage.md
 tests/test_article_evidence.py
+tests/test_asset_archive.py
 tests/test_editorial.py
 tests/test_expansion.py
 tests/test_miniapp.cjs
@@ -52,6 +55,11 @@ tests/test_reader.py
 tests/test_tools.py
 tools/article_archive.py
 tools/article_evidence.py
+tools/editorial_cover.py
+tools/layered_psd.py
+tools/photo_panels.py
+tools/photo_scrapbook.py
+tools/recover_text_frames.py
 tools/chat_report.py
 tools/chat_words.py
 tools/check_public_tree.py

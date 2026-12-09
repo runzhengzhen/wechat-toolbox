@@ -30,6 +30,9 @@
 | 公众号原文与配图离线保存 | [`tools/article_archive.py`](../tools/article_archive.py) | 从已有原版保存工作流重写，不复制第三方后台下载器 |
 | 公众号作品署名核对与目录 | [`tools/article_evidence.py`](../tools/article_evidence.py) | 从既有作品归档和转载证据核对方法整理；显式本地 HTML、哈希、上下文与原文链接候选 |
 | 文章入口二维码 | [`tools/make_qr.swift`](../tools/make_qr.swift) | 已有归档辅助脚本整理，拒绝覆盖 |
+| 公众号双图底板与手账拼贴 | [`tools/photo_panels.py`](../tools/photo_panels.py)、[`tools/photo_scrapbook.py`](../tools/photo_scrapbook.py) | v0.5.0 补齐制作代码；此前只有方法概述 |
+| 照片／人物封面与分层源文件 | [`tools/editorial_cover.py`](../tools/editorial_cover.py)、[`tools/layered_psd.py`](../tools/layered_psd.py) | 原模板参数化，输出横方双版式、PSD 和可编辑文字 SVG |
+| 压缩文本字节帧补查 | [`tools/recover_text_frames.py`](../tools/recover_text_frames.py) | 既有只读补查功能，严格标记待核实候选 |
 | 猫猫拳原生微信小程序 | [`examples/miniapp-catwhack/`](../examples/miniapp-catwhack/README.md) | 既有工程的完整示例，去除账号配置 |
 
 ## 累积记录
@@ -40,9 +43,12 @@
 | v0.3.0 | 图片恢复、语音转写、聊天报告、链接提取、公众号离线归档与原生小程序 |
 | v0.3.1 | 原始 XML 导出、资源候选、二维码、遗漏的发布检查与模型/OCR 错误处理 |
 | v0.4.0 | 阅读器技能、原生语音能力检查、公众号署名证据目录，以及本总目录和历史方法记录 |
+| v0.5.0 | 配图底板、手账拼贴、封面与 PSD、压缩帧补查，以及明确区分代码与方法的来源核对表 |
 
 ## 如何继续累积
 
 新增一项历史成果时，保留原件，核对已有入口是否覆盖其功能；有独立功能就增加源文件或完整技能，有独立方法就保存流程和适用的数据格式。更新本目录、来源许可与 `PUBLIC_FILES.txt` 后提交，版本包使用 Git 中的公开文件生成。已有提交和版本包作为累积历史保留。
 
 真实聊天、联系人、密钥、数据库、私人稿件、录音与照片不随工具上传。第三方完整仓库保留原许可和来源，不改标为原创；独立项目的去向见 [来源覆盖](source-coverage.md)。本目录登记已整理成果，不把机器文件数量当作已上传项目数量。
+
+不是每份历史原件和个性化变体都已上传；原采集程序、仅方法归档和私人内容的具体区别见 [来源核对表](reconciliation.md)。
