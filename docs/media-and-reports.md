@@ -83,3 +83,20 @@ swiftc tools/ocr.swift -o /private/tools/ocr
 二维码只在本机编码显式输入的文字或链接，不联网、不验证目标内容；输出路径须新建，避免覆盖原件。二维码可以携带私人链接，不应自动公开。OCR 为每张图片输出 JSON，包含 `machine_ocr`、`mean_confidence`；识别失败保留对应路径并返回非零退出码。Vision/Core Image 在受限或无图形能力的环境中可能不可用，编译通过不等于识别成功。
 
 转写模型验证会检查实际加载的 `weights.npz` 或 `weights.safetensors`，拒绝未完成下载。模型指纹只包含配置与实际权重，不因下载日志变化失效。此校验不能替代模型推理验收。
+
+## 公众号署名线索与作品目录
+
+```sh
+python tools/article_evidence.py /private/input/article-01.html /private/input/reprint-02.html --name '示例作者' --output /private/output/article-evidence-01
+```
+
+仅读取显式选择的本地 HTML，不联网。默认在 `#js_content` 中查找姓名；没有该区域时明确标注整页正文回退，可用 `--selector '.article-body'` 选择已核对的转载正文容器。指定容器缺失视为失败，不悄悄扩大范围。输出 `evidence.json`、`index.html`，包含原文件 SHA-256、姓名上下文、标题和微信原文链接候选。原件保持不变；姓名命中仍需人工核对，不自动证明作者身份、公众号归属或原创首发。完整方法见 [历史方法](historical-methods.md)。
+
+## macOS 原生语音能力检查
+
+```sh
+swiftc tools/speech_capabilities.swift -o /private/tools/speech_capabilities
+/private/tools/speech_capabilities zh-CN en-US
+```
+
+这是以前使用的系统能力检查脚本，输出 JSON；不申请权限、不读取音频、不执行转写。系统当前可用性与是否支持设备端识别分别列出，供选择本地语音方案时参考。

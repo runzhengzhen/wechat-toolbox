@@ -6,6 +6,8 @@ README.md
 SECURITY.md
 THIRD_PARTY_NOTICES.md
 docs/editorial-workflow.md
+docs/accumulated-work.md
+docs/historical-methods.md
 docs/media-and-reports.md
 docs/source-coverage.md
 docs/verification-status.md
@@ -38,6 +40,9 @@ skills/chat-wordcloud/assets/style.json
 skills/chat-wordcloud/scripts/bootstrap.py
 skills/chat-wordcloud/scripts/count_words.py
 skills/chat-wordcloud/scripts/render.py
+skills/wechat-local-reader/SKILL.md
+skills/wechat-local-reader/references/usage.md
+tests/test_article_evidence.py
 tests/test_editorial.py
 tests/test_expansion.py
 tests/test_miniapp.cjs
@@ -46,6 +51,7 @@ tests/test_raw_resources.py
 tests/test_reader.py
 tests/test_tools.py
 tools/article_archive.py
+tools/article_evidence.py
 tools/chat_report.py
 tools/chat_words.py
 tools/check_public_tree.py
@@ -62,6 +68,7 @@ tools/normalize.py
 tools/ocr.swift
 tools/read_forwarded.py
 tools/transcribe_audio.py
+tools/speech_capabilities.swift
 tools/wordcloud_portrait.py
 tools/wordcloud_square.py
 wechat_local_reader/__init__.py
