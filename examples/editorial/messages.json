@@ -1,0 +1,15 @@
+{
+  "snapshot": "synthetic-editorial-example-only",
+  "items": [
+    {"chat_id": "demo-editorial", "time": "2026-01-01T09:00:00+08:00", "type": 1, "sender_name": "示例编辑", "content": "约稿：请写一篇社区阅读活动介绍，字数待确认。", "source": "synthetic", "table_name": "Msg_demo", "row_id": 1},
+    {"chat_id": "demo-other", "time": "2026-01-01T09:01:00+08:00", "type": 1, "sender_name": "示例同学", "content": "今天读了一本小说。", "source": "synthetic", "row_id": 2},
+    {"chat_id": "demo-editorial", "time": "2026-01-01T09:02:00+08:00", "type": 49, "sender_name": "示例转发者", "raw": "<msg><appmsg><type>19</type><title>转发的修改要求</title><recorditem><![CDATA[<recordinfo><datalist><dataitem datatype=\"1\"><sourcename>示例原作者</sourcename><sourcetime>2026-01-01 08:30:00</sourcetime><datadesc>修改标题，补充两张配图；照片授权需要确认。</datadesc></dataitem></datalist></recordinfo>]]></recorditem></appmsg></msg>", "source": "synthetic", "row_id": 3},
+    {"chat_id": "demo-editorial", "time": "2026-01-01T09:03:00+08:00", "type": 49, "sender_name": "示例编辑", "raw": "<msg><appmsg><type>57</type><title>配图也可以先用一张，等确认。</title><refermsg><displayname>示例原作者</displayname><content>补充两张配图</content></refermsg></appmsg></msg>", "source": "synthetic", "row_id": 4},
+    {"chat_id": "demo-editorial", "time": "2026-01-02T10:00:00+08:00", "type": 3, "sender_name": "示例作者", "content": "[图片]", "source": "synthetic", "row_id": 5},
+    {"chat_id": "demo-editorial", "time": "2026-01-02T10:01:00+08:00", "type": 1, "sender_name": "示例编辑", "content": "周五交稿是否方便？截止日期请再确认。", "source": "synthetic", "row_id": 6},
+    {"chat_id": "demo-editorial", "time": "2026-01-02T10:02:00+08:00", "type": 1, "sender_name": "示例作者", "content": "收到，修改后核对。", "source": "synthetic", "row_id": 7},
+    {"chat_id": "demo-editorial", "time": "2026-01-02T10:03:00+08:00", "type": 1, "sender_name": "示例作者", "content": "收到，修改后核对。", "source": "synthetic", "row_id": 8},
+    {"chat_id": "demo-editorial", "time": "2026-01-02T10:04:00+08:00", "type": 49, "sender_name": "示例转发者", "content": "修改材料摘要（原始 XML 未提供）", "source": "synthetic", "row_id": 9},
+    {"chat_id": "demo-editorial", "time": "2026-01-02T10:05:00+08:00", "type": 49, "sender_name": "示例转发者", "raw": "<msg><appmsg>", "source": "synthetic", "row_id": 10}
+  ]
+}

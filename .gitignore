@@ -8,6 +8,8 @@
 !/README.md
 !/SECURITY.md
 !/THIRD_PARTY_NOTICES.md
+!/docs/editorial-workflow.md
+!/examples/editorial/messages.json
 !/legacy/internships/extract_internships.py
 !/legacy/internships/package_internships.py
 !/legacy/internships/reader.py
@@ -21,12 +23,14 @@
 !/skills/chat-wordcloud/scripts/bootstrap.py
 !/skills/chat-wordcloud/scripts/count_words.py
 !/skills/chat-wordcloud/scripts/render.py
+!/tests/test_editorial.py
 !/tests/test_reader.py
 !/tests/test_tools.py
 !/tools/chat_words.py
 !/tools/check_public_tree.py
 !/tools/cutout.swift
 !/tools/decode_voice.py
+!/tools/editorial_workspace.py
 !/tools/export_chat.py
 !/tools/normalize.py
 !/tools/ocr.swift

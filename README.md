@@ -1,6 +1,6 @@
 # 微信本地代码工具集
 
-从个人本地项目整理的源码归档：**本地历史读取 → 指定会话导出 → 文字统计 → 词云**，以及消息归一化、合并转发解析、OCR、语音解码辅助脚本。创建日期：2026-12-09。
+从个人本地项目整理的源码归档：**本地历史读取 → 指定会话导出 → 文字统计／词云／改稿约稿证据整理**，以及消息归一化、合并转发解析、OCR、语音解码辅助脚本。创建日期：2026-12-09。
 
 仓库只有代码、文档和虚构测试。不含真实聊天、联系人、数据库、密钥、录音、照片、个人报告或机器环境。输出写入仓库外的私人目录。
 
@@ -10,6 +10,7 @@
 |---|---|---|
 | `wechat_local_reader/` | 认证快照、已提交 WAL、SQLite 索引、分页查询、只读 MCP | [wechat-local-reader](https://github.com/runzhengzhen/wechat-local-reader) 的读取核心快照 |
 | `tools/export_chat.py` | 固定快照并翻完全部分页，只导出指定会话 | 新增连接脚本 |
+| `tools/editorial_workspace.py` | 关键词与同会话上下文检索、转发溯源、需求候选、人工确认、素材哈希、离线证据页 | 从本地改稿／约稿工作方法整理的通用工具；[完整流程](docs/editorial-workflow.md) |
 | `tools/chat_words.py` | 中文分词，排除重复引用、转发原文和媒体 | 从本地两套词频脚本整理通用流程 |
 | `tools/wordcloud_portrait.py` | 竖版词云、消息统计、SVG 轮廓、透明 PNG | 原本地双人聊天词云布局，标题与统计参数化 |
 | `tools/wordcloud_square.py` | 方版群聊词云、SVG 轮廓、透明 PNG | 原本地群聊词云布局，标题参数化 |
@@ -64,6 +65,16 @@ python3 -m venv .venv
 `read_forwarded.py PRIVATE_EXPORT_DIR` 读取 `message_*/target.json` 并向终端输出内容，使用时避免共享终端日志。`decode_voice.py PRIVATE_WORK_DIR` 在 `audio/` 读取 SILK（需安装 `.[audio]`）。Swift 脚本需 macOS SDK；OCR 接受图片路径，人像脚本接受一个 `*_source.png` 的路径并处理同目录匹配图片。
 
 生成的统计和图形也可能透露隐私。仓库默认不收录运行输出；把图分享给别人前，应由使用者核对内容和参与者意愿。词频、消息条数和时间分布不能说明感情、人格或关系质量。
+
+## 改稿与约稿工作台
+
+把“找相关聊天 → 追溯转发作者 → 核对需求版本 → 清点素材 → 留存证据”整理成可重复的方法。阅读 [改稿／约稿流程](docs/editorial-workflow.md)，或先跑虚构示例：
+
+```sh
+python3 tools/editorial_workspace.py examples/editorial/messages.json --output "$HOME/.local/share/wechat-editorial/demo-01"
+```
+
+生成离线 HTML、证据 JSON、候选台账 CSV、人工确认模板与哈希清单。仅处理指定本地文件，不自动确认截止时间，不发送或发布内容。运行目录必须新建在 Git 工作树之外。当前阅读器已丢弃的原始转发 XML 不能凭摘要恢复，缺口会明确标注。
 
 ## 验证与再发布
 
