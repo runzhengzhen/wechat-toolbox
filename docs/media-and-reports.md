@@ -100,3 +100,13 @@ swiftc tools/speech_capabilities.swift -o /private/tools/speech_capabilities
 ```
 
 这是以前使用的系统能力检查脚本，输出 JSON；不申请权限、不读取音频、不执行转写。系统当前可用性与是否支持设备端识别分别列出，供选择本地语音方案时参考。
+
+## 已保存文章列表解析
+
+```sh
+python tools/article_index.py /private/input/list-01.json /private/input/list-02.json /private/input/index.html --output /private/output/article-index-01
+```
+
+读取已保存的 JSON 多文章列表、`publish_info` / `publish_page` / `general_msg_list` 内嵌 JSON，或 HTML 中的文章链接。输出保留原链接变体、标题、时间、文件哈希与 JSON/HTML 位置。长链接只有同时存在 `__biz`、`mid`、`idx` 时才按该三元组归并；短链接按路径归并；不会擅自把同标题当作同一文章。
+
+如已保存的微信读书列表只提供 `reviewId`，可显式设置 `--book-id MP_WXS_123`，仅把此前缀完全匹配的记录转为文章短链。该标识为格式示例，不是真实账号。程序不获取凭据、不登录、不联网、不补读缺失页；结果只覆盖提供的文件，不代表整号历史已遍历完成。损坏 JSON 和损坏内嵌列表记录为失败，返回非零退出码。

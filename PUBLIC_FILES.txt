@@ -46,6 +46,7 @@ skills/wechat-local-reader/SKILL.md
 skills/wechat-local-reader/references/usage.md
 tests/test_article_evidence.py
 tests/test_asset_archive.py
+tests/test_history_archives.py
 tests/test_editorial.py
 tests/test_expansion.py
 tests/test_miniapp.cjs
@@ -55,6 +56,8 @@ tests/test_reader.py
 tests/test_tools.py
 tools/article_archive.py
 tools/article_evidence.py
+tools/article_index.py
+tools/collect_artifacts.py
 tools/editorial_cover.py
 tools/layered_psd.py
 tools/photo_panels.py

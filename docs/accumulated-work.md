@@ -29,6 +29,8 @@
 | 从聊天提取文章与材料链接 | [`tools/extract_links.py`](../tools/extract_links.py) | 链接去重、转发归属和原文定位 |
 | 公众号原文与配图离线保存 | [`tools/article_archive.py`](../tools/article_archive.py) | 从已有原版保存工作流重写，不复制第三方后台下载器 |
 | 公众号作品署名核对与目录 | [`tools/article_evidence.py`](../tools/article_evidence.py) | 从既有作品归档和转载证据核对方法整理；显式本地 HTML、哈希、上下文与原文链接候选 |
+| 已保存公众号／微信读书列表整理 | [`tools/article_index.py`](../tools/article_index.py) | JSON、嵌套列表和 HTML 链接，保留 URL 变体与来源；没有登录和网络采集 |
+| 资料副本与多来源归档 | [`tools/collect_artifacts.py`](../tools/collect_artifacts.py) | SHA-256 内容去重、原始位置与版本保留；只复制显式输入 |
 | 文章入口二维码 | [`tools/make_qr.swift`](../tools/make_qr.swift) | 已有归档辅助脚本整理，拒绝覆盖 |
 | 公众号双图底板与手账拼贴 | [`tools/photo_panels.py`](../tools/photo_panels.py)、[`tools/photo_scrapbook.py`](../tools/photo_scrapbook.py) | v0.5.0 补齐制作代码；此前只有方法概述 |
 | 照片／人物封面与分层源文件 | [`tools/editorial_cover.py`](../tools/editorial_cover.py)、[`tools/layered_psd.py`](../tools/layered_psd.py) | 原模板参数化，输出横方双版式、PSD 和可编辑文字 SVG |
@@ -44,6 +46,7 @@
 | v0.3.1 | 原始 XML 导出、资源候选、二维码、遗漏的发布检查与模型/OCR 错误处理 |
 | v0.4.0 | 阅读器技能、原生语音能力检查、公众号署名证据目录，以及本总目录和历史方法记录 |
 | v0.5.0 | 配图底板、手账拼贴、封面与 PSD、压缩帧补查，以及明确区分代码与方法的来源核对表 |
+| v0.6.0 | 已保存文章列表解析、文章标识归并、资料副本哈希归档与多来源记录 |
 
 ## 如何继续累积
 
