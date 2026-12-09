@@ -11,6 +11,7 @@
 !/docs/editorial-workflow.md
 !/docs/media-and-reports.md
 !/docs/source-coverage.md
+!/docs/verification-status.md
 !/examples/article.html
 !/examples/editorial/messages.json
 !/examples/miniapp-catwhack/README.md
@@ -43,6 +44,8 @@
 !/tests/test_editorial.py
 !/tests/test_expansion.py
 !/tests/test_miniapp.cjs
+!/tests/test_public_boundary.py
+!/tests/test_raw_resources.py
 !/tests/test_reader.py
 !/tests/test_tools.py
 !/tools/article_archive.py
@@ -53,8 +56,11 @@
 !/tools/decode_voice.py
 !/tools/editorial_workspace.py
 !/tools/export_chat.py
+!/tools/export_raw.py
 !/tools/extract_links.py
+!/tools/make_qr.swift
 !/tools/media_images.py
+!/tools/media_resources.py
 !/tools/normalize.py
 !/tools/ocr.swift
 !/tools/read_forwarded.py

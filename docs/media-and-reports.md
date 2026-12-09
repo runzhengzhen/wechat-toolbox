@@ -55,3 +55,31 @@ python tools/article_archive.py --url 'https://mp.weixin.qq.com/s/ARTICLE_ID' --
 保留原始字节 `original.html`、经清理的 `offline.html` 和 SHA-256 清单。正文必须存在 `js_content`，否则报错；下载失败的图片单独标注。离线版移除脚本、表单、嵌入内容及主动远程资源，仅保留阅读结构；不承诺复刻微信原版式。图片解码后重新编码 PNG。原始 HTML 可能含外链及脚本，应优先打开清理后的离线版。
 
 保存权限和公开转载权不同。默认只供使用者自行保存获授权的资料，不把文章、配图或本地阅读结果分发到本仓库。公众号后台/微信读书历史脚本涉及会话认证、第三方接口及不同许可证，没有混入这里的 MIT 源码。
+
+
+## 保留 XML 的原始导出与资源映射
+
+有些索引只保留富文本摘要，无法靠摘要补回合并转发内容。对已经完成解密、没有待提交 WAL/journal 的静态快照，可使用：
+
+```sh
+python tools/export_raw.py /private/snapshots/message_0.db /private/snapshots/message_1.db --chat CHAT_ID --start 2026-01-01 --end 2026-02-01 --output /private/output/raw-01
+python tools/editorial_workspace.py /private/output/raw-01/messages.json --output /private/output/editorial-02
+python tools/media_resources.py /private/snapshots/message_resource.db --chat CHAT_ID --output /private/output/resources-01
+```
+
+原始导出读取明确指定的 `Msg_<chat-md5>` 表、解压 Zstandard 正文，保留原 XML、发送者 ID、源库/表/行与本地/服务器编号。不会按正文去重，不自动把未知发送者归为本人，不执行 XML。输出包含私人 XML，应留在本地。工具不抓取密钥、不连接运行中的微信数据源，也不宣称覆盖未同步历史。
+
+资源工具接受具有 `ChatName2Id` 与 `MessageResourceInfo` 的已解密快照。`packed_info` 的 32 位十六进制模式仅标为候选；可能存在多个候选或没有候选，不自动认定哪个是真实图片，不将命中率当作恢复成功率。只读取指定会话。
+
+## 二维码和 OCR
+
+```sh
+swiftc tools/make_qr.swift -o /private/tools/make_qr
+/private/tools/make_qr 'https://example.com/demo' /private/output/demo-qr.png
+swiftc tools/ocr.swift -o /private/tools/ocr
+/private/tools/ocr /private/input/image.png
+```
+
+二维码只在本机编码显式输入的文字或链接，不联网、不验证目标内容；输出路径须新建，避免覆盖原件。二维码可以携带私人链接，不应自动公开。OCR 为每张图片输出 JSON，包含 `machine_ocr`、`mean_confidence`；识别失败保留对应路径并返回非零退出码。Vision/Core Image 在受限或无图形能力的环境中可能不可用，编译通过不等于识别成功。
+
+转写模型验证会检查实际加载的 `weights.npz` 或 `weights.safetensors`，拒绝未完成下载。模型指纹只包含配置与实际权重，不因下载日志变化失效。此校验不能替代模型推理验收。

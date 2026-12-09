@@ -11,7 +11,7 @@ from tools.chat_report import summarize, page
 from tools.media_images import decode, to_image, V2
 from tools.article_archive import checked_url, offline_html, archive
 from tools.extract_links import extract
-from tools.transcribe_audio import read_wav, cache_key
+from tools.transcribe_audio import read_wav, cache_key, validate_model, model_digest
 
 
 def record(i, time, chat="demo-a", speaker="示例甲", content="测试", kind=1):
@@ -119,6 +119,35 @@ class ExpansionTests(unittest.TestCase):
             self.assertNotEqual(before, cache_key(path, 'model-a', 'en', ''))
             path.write_bytes(b'changed audio')
             self.assertNotEqual(before, cache_key(path, 'model-a', 'zh', ''))
+
+
+    def test_model_validation_rejects_download_fragments_and_hashes_only_loaded_files(self):
+        import numpy as np
+        with tempfile.TemporaryDirectory() as directory:
+            model = Path(directory)
+            (model/'config.json').write_text('{"n_mels": 80}')
+            (model/'weights.npz').write_bytes(b'PK truncated download')
+            with self.assertRaisesRegex(ValueError, 'incomplete or corrupt'):
+                validate_model(model)
+            np.savez(model/'weights.npz', sample=np.array([1.,2.]))
+            self.assertEqual(len(validate_model(model)), 2)
+            digest = model_digest(model)
+            (model/'download.log').write_text('progress changed')
+            self.assertEqual(model_digest(model), digest)
+            header = json.dumps({'tensor': {'dtype':'F32','shape':[1],'data_offsets':[0, 4]}}).encode()
+            (model/'weights.safetensors').write_bytes(struct.pack('<Q',len(header))+header+b'xx')
+            with self.assertRaisesRegex(ValueError,'incomplete or invalid'):
+                validate_model(model)
+
+    def test_truncated_wav_is_rejected(self):
+        import numpy as np
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'truncated.wav'
+            with wave.open(str(path), 'wb') as w:
+                w.setnchannels(1);w.setsampwidth(2);w.setframerate(16000);w.writeframes(np.zeros(160,dtype='<i2').tobytes())
+            raw = path.read_bytes();path.write_bytes(raw[:-8])
+            with self.assertRaisesRegex(ValueError, 'truncated'):
+                read_wav(path)
 
 
 if __name__ == '__main__':unittest.main()
