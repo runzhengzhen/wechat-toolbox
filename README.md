@@ -78,3 +78,11 @@ python3 -m venv .venv
 ## 旧版实习资料整理脚本
 
 `legacy/internships/` 是已有工程的代码快照，保留旧的 `消息索引.sqlite`、`完整导出/_解密库/` 和招聘结果目录结构，不兼容新读取器的快照目录。使用前设置 `WCHAT_LEGACY_DATA` 为仓库外的旧版私人数据根目录，然后运行 `extract_internships.py --account ACCOUNT_DIRECTORY` 或 `package_internships.py --account ACCOUNT_DIRECTORY`。`package_internships.py` 还要求已有图片/OCR JSON 结果。这里不提供密钥获取和媒体凭证提取脚本。此部分完成语法和发布内容检查，未对真实私人数据库运行；主读取器和通用工具的测试独立进行。
+
+## 可安装技能：chat-wordcloud
+
+完整技能位于 [`skills/chat-wordcloud/`](skills/chat-wordcloud/SKILL.md)，包含 `SKILL.md`、三个脚本、词典、停用词表、样式配置和 `agents/openai.yaml`，与本地技能原件逐文件一致。
+
+将整个 `skills/chat-wordcloud` 目录复制到目标机器的 `~/.codex/skills/` 后，可使用 `$chat-wordcloud`。不要只复制 `SKILL.md`，其相对路径依赖同目录脚本和资源。环境、字体及输入格式要求见技能说明；配置中的本机 Python 路径需按目标机器调整。默认采用仅标题与词云的简洁方版，不含聊天采集、访谈分析或语音转写。
+
+本目录只含技能代码与配置，不含聊天原文、真实词频、私人参考图、数据库或密钥。技能说明保留原有案例名称；仓库仍为私有。实际运行输出应放在仓库外。

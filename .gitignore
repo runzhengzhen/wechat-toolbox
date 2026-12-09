@@ -13,6 +13,14 @@
 !/legacy/internships/reader.py
 !/licenses/wechat-chatlog-export-mac.txt
 !/pyproject.toml
+!/skills/chat-wordcloud/SKILL.md
+!/skills/chat-wordcloud/agents/openai.yaml
+!/skills/chat-wordcloud/assets/dictionary.txt
+!/skills/chat-wordcloud/assets/stopwords.txt
+!/skills/chat-wordcloud/assets/style.json
+!/skills/chat-wordcloud/scripts/bootstrap.py
+!/skills/chat-wordcloud/scripts/count_words.py
+!/skills/chat-wordcloud/scripts/render.py
 !/tests/test_reader.py
 !/tests/test_tools.py
 !/tools/chat_words.py

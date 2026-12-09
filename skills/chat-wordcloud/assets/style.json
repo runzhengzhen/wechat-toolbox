@@ -1,0 +1,17 @@
+{
+  "palette": {
+    "purple": "#6d398a",
+    "lavender": "#ded0f1",
+    "yellow": "#f9de89",
+    "cream": "#fffaf0",
+    "mint": "#a0ccc3"
+  },
+  "width": 2400,
+  "height": 2400,
+  "font_family": "SourceHanSansSC",
+  "max_words": 150,
+  "seed": 73,
+  "reference": "付慧子词云的配色，潮州群后续确认的简洁版式",
+  "layout": "minimal",
+  "visible_text": "仅具体标题与词云"
+}
