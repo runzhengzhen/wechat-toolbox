@@ -1,0 +1,80 @@
+# 微信本地代码工具集
+
+从个人本地项目整理的源码归档：**本地历史读取 → 指定会话导出 → 文字统计 → 词云**，以及消息归一化、合并转发解析、OCR、语音解码辅助脚本。创建日期：2026-12-09。
+
+仓库只有代码、文档和虚构测试。不含真实聊天、联系人、数据库、密钥、录音、照片、个人报告或机器环境。输出写入仓库外的私人目录。
+
+## 已有项目与本次内容
+
+| 组件 | 作用 | 来源/状态 |
+|---|---|---|
+| `wechat_local_reader/` | 认证快照、已提交 WAL、SQLite 索引、分页查询、只读 MCP | [wechat-local-reader](https://github.com/runzhengzhen/wechat-local-reader) 的读取核心快照 |
+| `tools/export_chat.py` | 固定快照并翻完全部分页，只导出指定会话 | 新增连接脚本 |
+| `tools/chat_words.py` | 中文分词，排除重复引用、转发原文和媒体 | 从本地两套词频脚本整理通用流程 |
+| `tools/wordcloud_portrait.py` | 竖版词云、消息统计、SVG 轮廓、透明 PNG | 原本地双人聊天词云布局，标题与统计参数化 |
+| `tools/wordcloud_square.py` | 方版群聊词云、SVG 轮廓、透明 PNG | 原本地群聊词云布局，标题参数化 |
+| `tools/normalize.py` | 消息类型与 XML 归一化，保留来源和转发归属 | 原本地聊天整理脚本，改为显式输入路径 |
+| `tools/read_forwarded.py` | 查看已经导出的合并转发项目 | 原本地转发解析脚本，移除硬编码路径 |
+| `tools/ocr.swift` | macOS Vision 中文/英文 OCR | 原本地图片识别脚本 |
+| `tools/cutout.swift` | macOS 人像分割 | 原本地图片整理脚本 |
+| `legacy/internships/` | 旧版招聘关键词提取、去重、图片/OCR 结果整合与离线阅读页打包 | 原桌面项目的三个脚本；仅配置了外部私人数据目录，保留旧数据结构 |
+| `tools/decode_voice.py` | 本地 SILK 转 PCM/WAV | 原本地音频脚本，改为显式输入路径 |
+
+阅读器代码引用的密钥采集、进程注入和调试副本工具不在这个归档中。本工具集接受用户已经持有的本地密钥或已导出的消息；不会收集登录凭证。
+
+本次没有把其他本地代码项目整库上传。政策图谱、社会科学研究、简历、出版内容、视频与像塑、点单技能等是独立项目，目录索引见本地交付清单；部分已有独立 GitHub 仓库。
+
+## 安装
+
+Python 3.10+，中文图形需要自行安装思源黑体 OTF 字体（未打包字体）。
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e '.[visual]'
+```
+
+## 从虚构示例跑通
+
+以下所有输出都写到仓库外；`demo` 只生成 3 条虚构消息，目标目录必须尚无同名 demo 账号。
+
+```sh
+.venv/bin/python -m wechat_local_reader --data-dir "$HOME/.local/share/wechat-toolbox-demo" demo
+.venv/bin/python tools/export_chat.py --data-dir "$HOME/.local/share/wechat-toolbox-demo" --account wxid_demo --chat wxid_friend --output "$HOME/.local/share/wechat-toolbox-demo/chat.json"
+.venv/bin/python tools/chat_words.py "$HOME/.local/share/wechat-toolbox-demo/chat.json" --min-count 1 --output "$HOME/.local/share/wechat-toolbox-demo/words.json"
+.venv/bin/python tools/wordcloud_portrait.py "$HOME/.local/share/wechat-toolbox-demo/words.json" --output "$HOME/.local/share/wechat-toolbox-demo/portrait" --fonts /path/to/SourceHanSansSC-fonts --title '我们的词语收藏'
+```
+
+图形输出包括 `wordcloud.svg`（字体转轮廓）、`wordcloud.png`（透明底词云）、`frequencies.csv`、`layout.json` 和 `method.json`。方版用 `wordcloud_square.py`。字体目录需有 `SourceHanSansSC-Regular.otf`、`Medium.otf`、`Bold.otf`、`Heavy.otf`。
+
+词频输入兼容直接 JSON 数组、阅读器 `items` 数组。直接文字字段支持 `raw`、`message_content`、`content`。引用回复只统计新写标题；转发及引用原文不重复统计。可用 `--dictionary` 和 `--stopwords` 指定私人词典，词典留在本地。
+
+## 自己的本地记录
+
+```sh
+.venv/bin/python -m wechat_local_reader inspect
+.venv/bin/python -m wechat_local_reader sync --account ACCOUNT_DIRECTORY --keys /absolute/private/path/all_keys.json
+.venv/bin/python -m wechat_local_reader chats --account ACCOUNT_DIRECTORY
+.venv/bin/python tools/export_chat.py --account ACCOUNT_DIRECTORY --chat CHAT_ID --output /absolute/private/path/chat.json
+```
+
+只读取当前电脑已有的记录；手机未同步历史不在覆盖范围内。日期查询使用北京时间，终点不包含。MCP 只提供 `list_chats`、`read_messages`、`search_messages`，不包含发送或删除工具。
+
+`normalize.py PRIVATE_WORK_DIR` 接受该私人目录中的 `messages_raw.json`，数据字段需包含 `local_type`、`message_content`、`ref`、`time`、`speaker`、`source`、`table`、`_rid`、`local_id`、`server_id`；生成 `messages.json` 和 `clean_reading.txt`。这是原导出器的 schema，和阅读器 `items` schema 不同。
+
+`read_forwarded.py PRIVATE_EXPORT_DIR` 读取 `message_*/target.json` 并向终端输出内容，使用时避免共享终端日志。`decode_voice.py PRIVATE_WORK_DIR` 在 `audio/` 读取 SILK（需安装 `.[audio]`）。Swift 脚本需 macOS SDK；OCR 接受图片路径，人像脚本接受一个 `*_source.png` 的路径并处理同目录匹配图片。
+
+生成的统计和图形也可能透露隐私。仓库默认不收录运行输出；把图分享给别人前，应由使用者核对内容和参与者意愿。词频、消息条数和时间分布不能说明感情、人格或关系质量。
+
+## 验证与再发布
+
+```sh
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python tools/check_public_tree.py --staged
+.venv/bin/python tools/check_public_tree.py --history
+```
+
+发布只允许 `PUBLIC_FILES.txt` 中的文本文件。`.gitignore` 默认拒绝其他路径，不能靠忽略规则代替实际内容检查。图形测试只使用虚构词语；不会启动真实微信读取。见 [SECURITY.md](SECURITY.md) 和 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+## 旧版实习资料整理脚本
+
+`legacy/internships/` 是已有工程的代码快照，保留旧的 `消息索引.sqlite`、`完整导出/_解密库/` 和招聘结果目录结构，不兼容新读取器的快照目录。使用前设置 `WCHAT_LEGACY_DATA` 为仓库外的旧版私人数据根目录，然后运行 `extract_internships.py --account ACCOUNT_DIRECTORY` 或 `package_internships.py --account ACCOUNT_DIRECTORY`。`package_internships.py` 还要求已有图片/OCR JSON 结果。这里不提供密钥获取和媒体凭证提取脚本。此部分完成语法和发布内容检查，未对真实私人数据库运行；主读取器和通用工具的测试独立进行。
