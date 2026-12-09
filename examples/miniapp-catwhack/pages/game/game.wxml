@@ -1,0 +1,48 @@
+<view class="game-page skin-{{skin}}">
+  <view class="game-header">
+    <button class="round-button" bindtap="backHome">‹</button>
+    <view class="header-stat"><text>倒计时</text><text class="header-number">{{remaining}}</text></view>
+    <view class="header-stat score"><text>得分</text><text class="header-number">{{defeated}}<text class="goal">/{{goal}}</text></text></view>
+    <view class="header-fish">🐟 {{fish}}</view>
+    <button class="round-button pause" bindtap="togglePause">{{paused ? '继续' : '暂停'}}</button>
+  </view>
+
+  <view class="mission-card">
+    <view class="mission-top">
+      <view><text class="eyebrow">守护鱼干仓库</text><text class="mission-title">第 {{level}} 关 · {{levelName}}</text></view>
+      <view class="lives"><text wx:for="{{lives}}" wx:key="*this">❤️</text></view>
+    </view>
+    <view class="progress-line"><text>击败仓鼠</text><text>{{defeated}}/{{goal}}</text></view>
+    <view class="progress-track"><view class="progress-fill" style="width: {{progress}}%;"></view></view>
+    <view class="combo"><text>🪙 当前连击</text><text class="combo-number">x{{combo}}</text></view>
+  </view>
+
+  <view class="board-wrap">
+    <view class="board holes-{{holeCount}}">
+      <button wx:for="{{holes}}" wx:key="id" wx:if="{{item.shown}}" class="{{item.className}}" data-index="{{item.id}}" bindtap="hitTarget" aria-label="{{item.label}}">
+        <view class="mound"></view>
+        <view class="burrow"></view>
+        <view wx:if="{{item.visible}}" class="monster">
+          <text class="monster-icon">{{item.icon}}</text>
+          <text class="monster-tag">{{item.tag}}</text>
+          <view wx:if="{{item.type === 'armor'}}" class="armor-hp">{{item.hp}} / 2</view>
+        </view>
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{paused && !result}}" class="pause-layer"><view class="pause-card"><text>游戏暂停</text><text>准备好后继续守护鱼干吧。</text><button bindtap="togglePause">继续游戏</button></view></view>
+
+  <view wx:if="{{result}}" class="result-layer">
+    <view class="result-card {{result.success ? 'success' : 'failure'}}">
+      <text class="result-emoji">{{result.success ? '😸' : '😿'}}</text>
+      <text class="result-kicker">{{result.success ? '守卫成功' : '守卫失败'}}</text>
+      <text class="result-title">{{result.success ? '鱼仓保住啦！' : '鱼干被偷走了…'}}</text>
+      <text class="result-copy">{{result.success ? '猫猫拳精准出击，下一关会更热闹。' : '别难过，避开陷阱猫再试一次。'}}</text>
+      <view class="result-stats"><text>进度 {{defeated}}/{{goal}}</text><text>本局鱼干 +{{earned}}</text><text>最高连击 x{{maxCombo}}</text></view>
+      <button wx:if="{{result.success}}" class="result-primary" bindtap="nextLevel">{{level < 5 ? '下一关' : '再玩一轮'}}</button>
+      <button wx:else class="result-primary" bindtap="restart">再来一次</button>
+      <button class="result-secondary" bindtap="backHome">返回首页</button>
+    </view>
+  </view>
+</view>

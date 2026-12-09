@@ -1,0 +1,60 @@
+<view class="page-shell skin-{{profile.skin}}">
+  <view class="status-bar">
+    <text>猫猫拳</text>
+    <text>本地存档</text>
+  </view>
+
+  <view class="hero-card">
+    <view class="bubble bubble-one"></view>
+    <view class="bubble bubble-two"></view>
+    <text class="hero-cat">🐱</text>
+    <view class="hero-copy">
+      <text class="eyebrow">守护鱼干仓库</text>
+      <text class="title">猫猫拳</text>
+      <text class="subtitle">看准冒头的小坏蛋，点一下！</text>
+    </view>
+  </view>
+
+  <view class="stats-card">
+    <view>
+      <text class="stat-label">鱼干</text>
+      <text class="stat-value">🐟 {{profile.fish}}</text>
+    </view>
+    <view>
+      <text class="stat-label">最高关卡</text>
+      <text class="stat-value">{{profile.maxLevel}}</text>
+    </view>
+    <view>
+      <text class="stat-label">最高连击</text>
+      <text class="stat-value">x{{profile.maxCombo}}</text>
+    </view>
+  </view>
+
+  <button class="start-button" bindtap="startGame">开始守护</button>
+
+  <view class="guide-card">
+    <text class="guide-title">玩法说明</text>
+    <view class="guide-row"><text>🐹</text><text>普通仓鼠：+1 鱼干、+1 进度</text></view>
+    <view class="guide-row"><text>✨</text><text>金色仓鼠：+3 鱼干、+1 进度</text></view>
+    <view class="guide-row"><text>⛑️</text><text>护甲仓鼠：连点两下才会击败</text></view>
+    <view class="guide-row"><text>😾</text><text>陷阱猫：扣 1 点生命，别点它</text></view>
+  </view>
+
+  <view class="skin-card">
+    <view class="section-heading">
+      <text>猫咪图鉴</text>
+      <text>当前：{{currentSkin.name}}</text>
+    </view>
+    <view class="skin-list">
+      <button wx:for="{{skins}}" wx:key="id" class="skin-item {{item.id === profile.skin ? 'is-selected' : ''}} {{profile.unlocked[item.id] ? '' : 'is-locked'}}" data-id="{{item.id}}" bindtap="selectSkin">
+        <text class="skin-face">{{item.face}}</text>
+        <text class="skin-name">{{item.name}}</text>
+        <text class="skin-state">{{profile.unlocked[item.id] ? (item.id === profile.skin ? '使用中' : '使用') : item.price + ' 鱼干'}}</text>
+      </button>
+    </view>
+  </view>
+
+  <view class="privacy-note">
+    <text>隐私说明：本游戏不需要登录和任何系统权限；仅在本机保存游戏进度与皮肤选择，不上传数据。</text>
+  </view>
+</view>

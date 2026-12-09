@@ -9,3 +9,11 @@
 读取核心的认证页面布局与快照工作流参考 MIT 项目 https://github.com/liuhuipingliuhuiping383537-coder/wechat-chatlog-export-mac ，原项目记录的参考版本为 `75ec0b0b3d44f3e6cf8320dce7f43f24e9f82924`，版权 Copyright (c) 2026 liuhuipingliuhuiping383537-coder；许可证完整保留于 `licenses/wechat-chatlog-export-mac.txt`。本仓库不包含其密钥采集和进程注入脚本。
 
 运行依赖通过包管理器另行安装，不分发其源码、模型或字体。依赖包括 PyCryptodome、python-zstandard、jieba、NumPy、Pillow、wordcloud、fonttools、可选 pilk。请以相应软件包附带许可证为准。思源黑体使用 SIL Open Font License；字体未打包。macOS Vision 和 AppKit 属于系统 SDK。
+
+## v0.3.0 补充来源
+
+图片恢复、语音转写、聊天统计与链接提取由个人本地一次性脚本的功能重新整理为通用工具；未复制密钥发现、账号路径、人物名单、真实素材定位或私人报告正文。原生猫猫拳小程序来自个人已有工程，保留原生交互与本地存储，移除机器配置，AppID 留空。新增部分沿用本仓库 MIT。
+
+公众号归档工具依据已有原文保存工作流重新实现，不复制公众号后台/微信读书会话脚本、不嵌入第三方下载服务，也未复制 AGPL 下载器。第三方后台下载器、WechatVibe、MediaCrawler 等完整项目未重新分发。
+
+新增运行依赖包括 Beautiful Soup、SciPy、可选 mlx-whisper、外置 FFmpeg；不在仓库分发依赖、模型权重、字体或 FFmpeg 二进制。使用者须另行遵守所安装版本及模型的许可证。测试仅使用虚构消息与程序生成媒体。

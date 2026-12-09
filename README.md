@@ -1,6 +1,6 @@
 # 微信本地代码工具集
 
-从个人本地项目整理的源码归档：**本地历史读取 → 指定会话导出 → 文字统计／词云／改稿约稿证据整理**，以及消息归一化、合并转发解析、OCR、语音解码辅助脚本。创建日期：2026-12-09。
+从个人本地项目整理的源码归档：**本地历史读取 → 指定会话导出 → 文字统计／词云／改稿约稿证据整理**，以及消息归一化、合并转发解析、图片恢复、OCR、本地语音转写、互动统计、公众号离线归档与原生微信小程序示例。创建日期：2026-12-09；当前版本：**v0.3.0**。
 
 仓库只有代码、文档和虚构测试。不含真实聊天、联系人、数据库、密钥、录音、照片、个人报告或机器环境。输出写入仓库外的私人目录。
 
@@ -20,10 +20,16 @@
 | `tools/cutout.swift` | macOS 人像分割 | 原本地图片整理脚本 |
 | `legacy/internships/` | 旧版招聘关键词提取、去重、图片/OCR 结果整合与离线阅读页打包 | 原桌面项目的三个脚本；仅配置了外部私人数据目录，保留旧数据结构 |
 | `tools/decode_voice.py` | 本地 SILK 转 PCM/WAV | 原本地音频脚本，改为显式输入路径 |
+| `tools/media_images.py` | 普通图片、旧版 XOR/V2 DAT 解码、WXGF/HEVC 首帧、拼图与哈希清单 | 从本地恢复流程提炼；密钥仅显式输入 |
+| `tools/transcribe_audio.py` | WAV 重采样、本地 MLX Whisper 转写、按内容指纹续跑 | 从本地语音流程提炼；需自行准备模型 |
+| `tools/chat_report.py` | 月/日/小时、发送者与类型统计、时间分段、离线分页检索 | 从私人互动报告提炼；没有私人解释性结论 |
+| `tools/extract_links.py` | 链接精确去重、转发作者与来源定位 | 从历史材料归档流程提炼；不访问链接 |
+| `tools/article_archive.py` | 指定公众号 HTML/公开 URL 的原始保存、配图与安全离线阅读版 | 通用重写；不含第三方下载代理或登录代码 |
+| `examples/miniapp-catwhack/` | 猫猫拳原生微信小程序：5 关、皮肤、存档与触控玩法 | 完整示例；AppID 留空，未宣称已上架 |
 
 阅读器代码引用的密钥采集、进程注入和调试副本工具不在这个归档中。本工具集接受用户已经持有的本地密钥或已导出的消息；不会收集登录凭证。
 
-本次没有把其他本地代码项目整库上传。政策图谱、社会科学研究、简历、出版内容、视频与像塑、点单技能等是独立项目，目录索引见本地交付清单；部分已有独立 GitHub 仓库。
+本次未把其他本地项目整库上传。政策图谱、研究、简历、出版文章、视频、像塑与点单技能仍是独立项目。见 [补充来源与范围](docs/source-coverage.md)；本库仅保留适合复用的微信工具与示例。
 
 ## 安装
 
@@ -76,10 +82,25 @@ python3 tools/editorial_workspace.py examples/editorial/messages.json --output "
 
 生成离线 HTML、证据 JSON、候选台账 CSV、人工确认模板与哈希清单。仅处理指定本地文件，不自动确认截止时间，不发送或发布内容。运行目录必须新建在 Git 工作树之外。当前阅读器已丢弃的原始转发 XML 不能凭摘要恢复，缺口会明确标注。
 
+## 多媒体、统计报告与公众号归档
+
+见 [完整使用方法](docs/media-and-reports.md)。所有报告均由本地输入生成，真实输出应留在仓库外。例如：
+
+```sh
+python tools/chat_report.py examples/editorial/messages.json --output "$HOME/.local/share/wechat-toolbox/report-demo-01"
+python tools/extract_links.py examples/editorial/messages.json --output "$HOME/.local/share/wechat-toolbox/links-demo-01"
+python -m pip install -e '.[archive]'
+python tools/article_archive.py --html examples/article.html --output "$HOME/.local/share/wechat-toolbox/article-demo-01"
+```
+
+[猫猫拳原生微信小程序](examples/miniapp-catwhack/README.md) 可单独导入微信开发者工具，不依赖 Python；使用者自行设置 AppID 并完成真机验证。
+
 ## 验证与再发布
 
 ```sh
+.venv/bin/python -m pip install -e '.[test]'
 .venv/bin/python -m unittest discover -s tests -v
+node --test tests/test_miniapp.cjs
 .venv/bin/python tools/check_public_tree.py --staged
 .venv/bin/python tools/check_public_tree.py --history
 ```
@@ -96,4 +117,4 @@ python3 tools/editorial_workspace.py examples/editorial/messages.json --output "
 
 将整个 `skills/chat-wordcloud` 目录复制到目标机器的 `~/.codex/skills/` 后，可使用 `$chat-wordcloud`。不要只复制 `SKILL.md`，其相对路径依赖同目录脚本和资源。环境、字体及输入格式要求见技能说明；配置中的本机 Python 路径需按目标机器调整。默认采用仅标题与词云的简洁方版，不含聊天采集、访谈分析或语音转写。
 
-本目录只含技能代码与配置，不含聊天原文、真实词频、私人参考图、数据库或密钥。技能说明保留原有案例名称；仓库仍为私有。实际运行输出应放在仓库外。
+本目录只含技能代码与配置，不含聊天原文、真实词频、私人参考图、数据库或密钥。技能说明保留原有案例名称；仓库已公开，示例与测试不包含这些案例的真实记录。实际运行输出应放在仓库外。

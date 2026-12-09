@@ -1,0 +1,57 @@
+# 多媒体、聊天报告与公众号归档
+
+这些工具从已有本地微信项目中提炼；输入全部由使用者显式提供。示例路径均为占位符，请替换为自己的仓库外私人目录。不要把真实运行结果提交到 Git。
+
+## 图片恢复与预览
+
+```sh
+python -m pip install -e '.[media]'
+python tools/media_images.py /private/input/photo.dat --output /private/output/images-01 --contact-sheet
+```
+
+支持普通 PNG/JPEG/GIF/WebP（GIF 和其他多帧输入仅取首帧）、旧版单字节 XOR `.dat`，以及 V2 AES/异或组合格式。V2 必须另传 `--key-file /private/keys/image-aes.bin --xor-key 123`。密钥文件是精确 16 字节的原始 AES 密钥；`123` 仅为参数形式示例，不是真实密钥。工具不会搜索账号目录、提取密钥或猜测凭证。
+
+WXGF 内嵌 HEVC 需要 `--ffmpeg /absolute/path/to/ffmpeg`，只导出第一帧；不保证覆盖所有微信版本或动图内容。输出包括 PNG、来源/输出 SHA-256、解码结果清单和可选每页 12 张的缩略图。失败会留在清单并返回非零退出码，不把失败伪装成恢复成功。
+
+## 本地语音转写
+
+```sh
+python -m pip install -e '.[asr]'
+python tools/transcribe_audio.py /private/input/voice.wav --model /private/models/whisper-local --output /private/output/asr-01
+```
+
+MLX Whisper 只支持相应 Apple Silicon/macOS 环境。模型必须事先下载，目录包含 `config.json` 和 `weights.*`；运行时启用 Hugging Face 离线模式，不接受远程模型 ID，不在循环中等待下载。模型权利与下载由使用者自行核对。
+
+接受单声道/双声道、16 位 PCM WAV，8–192 kHz，最长一小时，转换为 16 kHz 单声道。SILK 先用现有 `decode_voice.py` 转 WAV。`--language` 默认 `zh`；可显式指定 `--prompt`。结果保留时间片段，标注“机器转写，未逐字人工核听”，不作为已核实引语。
+
+重新运行时选择新的输出目录，`--resume /private/output/asr-01/transcripts.json` 仅复用音频内容、模型内容及语言/提示词均一致的成功条目。不会仅凭文件名跳过已变化的音频。
+
+## 聊天统计、全文检索与链接提取
+
+```sh
+python tools/chat_report.py examples/editorial/messages.json --output /private/output/chat-report-01
+python tools/extract_links.py examples/editorial/messages.json --output /private/output/chat-links-01
+```
+
+报告生成 `report.json` 与可直接双击的离线 `index.html`，无 CDN 或第三方服务。包含月度、每日、小时、类型、发送者统计及按会话划分的连续时间片段。页面支持关键词、会话、发送者、类型、月份筛选及每页 50 条原文，保留来源记录和解析缺口。合并转发作者与外层发送者分开展示。
+
+- 时间统一 UTC+08:00；无法解析的时间计入总数但不进入趋势。
+- 总量包含媒体/系统记录；发送者参与量排除系统类型 10000/10002/11000。
+- `--gap-minutes 30` 表示同一会话两条记录间隔严格超过 30 分钟时分段。不是对话主题，也不是谁更主动的证据。
+- `--topics /private/input/topics.json` 读取 `{"阅读": ["读书", "书单"]}` 形式的关键词组。可重叠命中；不是主题占比。
+- 不执行媒体 OCR/ASR，不跨设备补齐历史，不推断感情、人格、睡眠或回复义务。
+- 链接提取精确 URL 去重，保留每次出现的作者、时间、会话和来源，不联网。查询参数可能包含私人令牌，导出的链接表也必须留在本地。
+
+## 公众号原文与离线阅读
+
+```sh
+python -m pip install -e '.[archive]'
+python tools/article_archive.py --html examples/article.html --output /private/output/article-01
+python tools/article_archive.py --url 'https://mp.weixin.qq.com/s/ARTICLE_ID' --download-images --output /private/output/article-02
+```
+
+默认仅处理已经保存的 HTML；`--url` 才联网读取指定公开文章，`--download-images` 才下载配图。只允许明确列出的微信 HTTPS 域名，逐次检查重定向。没有代理下载服务、登录、Cookie 或验证码处理，不绕过访问限制。
+
+保留原始字节 `original.html`、经清理的 `offline.html` 和 SHA-256 清单。正文必须存在 `js_content`，否则报错；下载失败的图片单独标注。离线版移除脚本、表单、嵌入内容及主动远程资源，仅保留阅读结构；不承诺复刻微信原版式。图片解码后重新编码 PNG。原始 HTML 可能含外链及脚本，应优先打开清理后的离线版。
+
+保存权限和公开转载权不同。默认只供使用者自行保存获授权的资料，不把文章、配图或本地阅读结果分发到本仓库。公众号后台/微信读书历史脚本涉及会话认证、第三方接口及不同许可证，没有混入这里的 MIT 源码。

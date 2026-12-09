@@ -1,0 +1,13 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "catwhack-wechat",
+  "description": "猫猫拳：原生点触休闲小游戏",
+  "appid": "",
+  "compileType": "miniprogram",
+  "setting": {
+    "es6": true,
+    "minified": true,
+    "postcss": true,
+    "urlCheck": true
+  }
+}
