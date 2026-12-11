@@ -36,6 +36,7 @@
 !/legacy/internships/package_internships.py
 !/legacy/internships/reader.py
 !/licenses/wechat-chatlog-export-mac.txt
+!/licenses/wechat-local-reader.txt
 !/pyproject.toml
 !/skills/chat-wordcloud/SKILL.md
 !/skills/chat-wordcloud/agents/openai.yaml
@@ -86,6 +87,7 @@
 !/tools/wordcloud_portrait.py
 !/tools/wordcloud_square.py
 !/wechat_local_reader/__init__.py
+!/wechat_local_reader/LICENSE
 !/wechat_local_reader/__main__.py
 !/wechat_local_reader/cli.py
 !/wechat_local_reader/config.py
